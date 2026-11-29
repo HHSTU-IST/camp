@@ -23,18 +23,20 @@
 == 三堂课，各管一段
 
 #align(center + horizon)[
-  #set text(size: 20pt)
+  #set text(size: 18pt)
   #tableq(
     (
       ([课程], [回答的问题], [交付物]),
       ([编程思维], [为什么要自动化], [一条能重放的命令]),
       ([编程环境], [在哪儿写，用什么写], [一层层配置文件]),
-      ([*编程设计*], [怎么把意图说清，把流程留下], [一份提示词、一个 Skill、一张分层图]),
+      ([*编程设计*], [怎么把意图说清，把流程留下], [提示词、工作流、Skill、分层图]),
     ),
     3,
+    inset: (x: 0.7em, y: 0.3em),
   )
   \
 
+  #set text(size: 18pt)
   前两课管的是*你和机器*，这一课管的是*你和 AI*。
 ]
 
@@ -67,7 +69,7 @@
 #align(center + horizon)[
   #modgrid((
     (title: [模块一], topic: [提示词与工作流], note: [说清、拆开、验收]),
-    (title: [模块二], topic: [Skill 是什么], note: [找到、调起、串联]),
+    (title: [模块二], topic: [Skill 是什么], note: [怎么用、怎么串]),
     (title: [模块三], topic: [写自己的 Skill], note: [何时写、怎么放]),
     (title: [模块四], topic: [代码里的分层], note: [流程与规则分开]),
   ))
@@ -104,6 +106,64 @@
   写什么、给谁看、多长、什么风格、能不能编？
 ]
 
+== 同一件事，两种问法
+
+#columns(2, gutter: 2em)[
+  #set text(size: 16pt)
+
+  *A：一句话交差*
+
+  #[
+    #set text(size: 14pt)
+    ```text
+    帮我总结一下这三段摘要。
+    ```
+  ]
+
+  输出：
+
+  #[
+    #set text(size: 14pt)
+    ```text
+    本研究系统梳理了现有方法，取得丰硕成果，
+    具有重要理论意义与广阔应用前景。
+    ```
+  ]
+
+  #colbreak()
+  #set text(size: 16pt)
+
+  *B：四行说清*
+
+  #[
+    #set text(size: 14pt)
+    ```text
+    你是期刊编辑，按审稿标准读这三段摘要。
+    任务：指出方法与结论不匹配之处。
+    约束：只依据摘要，每条给出原句。
+    输出：三条，每条不超过 30 字。
+    ```
+  ]
+
+  输出：
+
+  #[
+    #set text(size: 14pt)
+    ```text
+    样本 300 例，却称可推广到所有设备：结论越界
+    Dice 0.86 未给基线，提升多少无法判断
+    结论写实时可用，全文未报单帧耗时
+    ```
+  ]
+]
+
+#v(10pt)
+
+#align(center)[
+  #set text(size: 16pt)
+  同一个模型、同一段材料 —— 差的不是模型，是这四行*要求*。
+]
+
 == 五个部件：角色、任务、输入、约束、输出
 
 #align(center + horizon)[
@@ -118,6 +178,7 @@
       ([输出], [什么形状], [三条，每条不超过 30 字]),
     ),
     3,
+    inset: (x: 0.7em, y: 0.3em),
   )
   \
 
@@ -138,6 +199,7 @@
       ([结构清晰], [不确定], [分三级标题，每级不超过四条]),
     ),
     3,
+    inset: (x: 0.7em, y: 0.3em),
   )
   \
 
@@ -159,7 +221,7 @@
     ```
   ]
 
-  模型的模仿能力，远强于它对形容词的理解。
+  模型的模仿能力，远强于对形容词的理解。
 
   #colbreak()
 
@@ -195,10 +257,10 @@
   #[
     #set text(size: 14pt)
     ```text
-    - 只用我给的资料，缺信息写「未提及」
-    - 保留原文引用，改动处用 [改] 标出
-    - 不要开场白与结束语，直接给结果
-    - 不加粗，不用列表以外的小标题
+    只用我给的资料，缺信息写「未提及」
+    保留原文引用，改动处用 [改] 标出
+    不要开场白与结束语，直接给结果
+    不加粗，不用列表以外的小标题
     ```
   ]
 
@@ -228,10 +290,10 @@
   #[
     #set text(size: 14pt)
     ```text
-    - 解释器：uv run python，依赖见 pyproject.toml
-    - 检查器：uv run ruff check . 与 uv run ty check
-    - 格式化器：uv run ruff format，不要手改缩进
-    - 每条命令附退出码；非零就停下报错，不要跳过
+    解释器：uv run python，依赖见 pyproject.toml
+    检查器：uv run ruff check . 与 uv run ty check
+    格式化器：uv run ruff format，不要手改缩进
+    每条命令附退出码；非零就停下报错，不要跳过
     ```
   ]
 
@@ -270,6 +332,42 @@
   ]
 ]
 
+== 拼起来长什么样
+
+#align(center)[
+  #block(width: 84%)[
+    #set text(size: 13pt)
+    ```text
+    你是期刊编辑，按审稿标准读这三段摘要。
+    任务：指出方法与结论不匹配之处，每条给出原句。
+    输入：附上的三段摘要，仅此为准。
+    约束：
+      只用我给的材料，缺信息写「未提及」
+      保留原文引用，改动处用 [改] 标出
+      不要开场白与结束语，直接给结果
+    输出：
+      一、结论：一句话
+      二、问题：三条，原句 → 为什么不匹配
+      三、未提及：需要作者补充的信息
+    ```
+  ]
+]
+
+#v(10pt)
+
+#columns(2, gutter: 2em)[
+  #set text(size: 16pt)
+
+  - 五样齐了：身份、任务、输入、约束、输出
+  - 硬约束单独占一段，越界最容易发生在这里
+
+  #colbreak()
+  #set text(size: 16pt)
+
+  - 输出给了骨架，下游能直接接住
+  - 把这几行存成文件、加一行 `description`，就是 Skill 的正文
+]
+
 == 提问：一次说不完的任务怎么办
 
 #align(center + horizon)[
@@ -306,7 +404,7 @@
   ]
 
   - 计划是给你审查的，不是给它看的
-  - 确认之后一步一执行，不要一口气到底
+  - 确认之后一步步执行，别一口气跑完
 ]
 
 == 拆成可验收的小步
@@ -363,56 +461,11 @@
   - 要它只输出 JSON 时，先给空模板
 ]
 
-== 谁来判断对错
-
-#columns(2, gutter: 1.6em)[
-  #set text(size: 16pt)
-
-  *先让它自查：三种问法*
-
-  #[
-    #set text(size: 14pt)
-    ```text
-    逐条对照我的要求，指出没做到的地方
-    找出这段里没有依据的句子
-    如果这段是错的，最可能错在哪
-    ```
-  ]
-
-  - 换个角度重读，能看出局部矛盾
-  - 问法要对着具体条目，泛泛问「对吗」没用
-  - 它很少承认自己编了 —— 这是自查的上限
-
-  #[
-    #set text(size: 14pt)
-    #note[
-      自查是过滤器，不是担保。
-    ]
-  ]
-
-  #colbreak()
-  #set text(size: 16pt)
-
-  *最后仍要人看：四个点*
-
-  - 事实与数字：模型最容易在这里编
-  - 引用与出处：它能给出格式正确的假文献
-  - 对外发布：邮件、提交、上线
-  - 不可逆操作：删文件、改配置
-
-  #[
-    #set text(size: 14pt)
-    #warning[
-      让它起草，不要让它替你*签字*。
-    ]
-  ]
-]
-
 #v(10pt)
 
 #align(center)[
-  #set text(size: 15pt)
-  其余 —— 格式整理、批量改写、抽字段、只给自己看的中间产物 —— 尽管放手。
+  #set text(size: 16pt)
+  *现在做*：把你手上那份提示词按「拼起来」的形状改一版，存进仓库。
 ]
 
 = 模块二 Skill 是什么、怎么用
@@ -439,6 +492,7 @@
       ([工具], [外部系统的能力接口], [让它读得到你的数据]),
     ),
     3,
+    inset: (x: 0.7em, y: 0.3em),
   )
   \
 
@@ -449,6 +503,7 @@
 == 一个 Skill 的构成
 
 #columns()[
+  #set text(size: 16pt)
 
   #[
     #set text(size: 14pt)
@@ -461,9 +516,10 @@
     ```
   ]
 
-  只有 `SKILL.md` 是必读的，其余按需加载。
+  只有 `SKILL.md` 必读，其余按需加载。
 
   #colbreak()
+  #set text(size: 16pt)
 
   #[
     #set text(size: 14pt)
@@ -478,7 +534,7 @@
     ```
   ]
 
-  - 目录名、文件名、`name` 三者必须一致，否则不加载
+  - 目录名与 `name` 必须一致，否则不加载
   - 正文写给 Agent 看，不是写给读者看
 ]
 
@@ -601,14 +657,16 @@
 == 验收：怎么知道它真的生效了
 
 #columns()[
+  #set text(size: 16pt)
 
   *三种证据*
 
-  - 行为：输出里出现了只有它才要求的字段
+  - 行为：输出里出现只有它才要求的字段
   - 痕迹：它读了 `references` 下的文件、跑了 `scripts`
   - 复现：换一个同类任务，仍走同一套步骤
 
   #colbreak()
+  #set text(size: 16pt)
 
   *不算证据的*
 
@@ -622,6 +680,60 @@
       模型会声称自己在用某个工具，那不构成证据。
     ]
   ]
+]
+
+== 谁来判断对错
+
+#columns(2, gutter: 1.6em)[
+  #set text(size: 16pt)
+
+  *先让它自查：三种问法*
+
+  #[
+    #set text(size: 14pt)
+    ```text
+    逐条对照我的要求，指出没做到的地方
+    找出这段里没有依据的句子
+    如果这段是错的，最可能错在哪
+    ```
+  ]
+
+  - 换个角度重读，能看出局部矛盾
+  - 问法要对着具体条目，泛泛问「对吗」没用
+  - 它很少承认自己编了 —— 这是自查的上限
+
+  #[
+    #set text(size: 14pt)
+    #note[
+      自查是过滤器，不是担保。
+    ]
+  ]
+
+  #colbreak()
+  #set text(size: 16pt)
+
+  *最后仍要人看：四个点*
+
+  - 事实与数字：模型最容易在这里编
+  - 引用与出处：它能给出格式正确的假文献
+  - 对外发布：邮件、提交、上线
+  - 不可逆操作：删文件、改配置
+
+  #[
+    #set text(size: 14pt)
+    #warning[
+      让它起草，不要让它替你*签字*。
+    ]
+  ]
+]
+
+#v(10pt)
+
+#align(center)[
+  #set text(size: 16pt)
+  其余 —— 格式整理、批量改写、抽字段 —— 尽管放手。
+  \
+  *现在做*：挑一个你用过的 Skill，先验它生效，再验它的一条结论。
 ]
 
 = 模块三 写一个自己的 Skill
@@ -697,7 +809,8 @@
       ([可以选择 A 或 B], [默认用 A；仅当 B 成立时用 B]),
       ([详见文档], [读 `references/xxx.md` 的第 2 节]),
     ),
-    2,
+    (0.9fr, 1.1fr),
+    inset: (x: 0.7em, y: 0.3em),
   )
   \
 
@@ -771,11 +884,17 @@
       ([无门控], [做完不知道对不对], [每步给一条可检查的判据]),
     ),
     3,
+    inset: (x: 0.7em, y: 0.3em),
   )
   \
 
   #set text(size: 18pt)
   写 Skill 的时间，一半应该花在 `description` 上。
+
+  #v(8pt)
+
+  #set text(size: 16pt)
+  *现在做*：挑一个你重复做过的流程，先只写它的 `description` 一行。
 ]
 
 = 模块四 同一套分法，用在代码里
@@ -783,7 +902,7 @@
 == 开场提问：这段 if 该写在哪
 
 #align(center + horizon)[
-  #set text(size: 26pt)
+  #set text(size: 28pt)
 
   「余额不足，拒绝退款。」
   \
@@ -792,7 +911,7 @@
   还是写在*判断规则的模块*里？
 ]
 
-== 四类角色，一个方向
+== 四类角色，一条调用链
 
 #align(center + horizon)[
   #let archbox(name, role, tone) = block(
@@ -802,69 +921,71 @@
     radius: 12pt,
     width: 100%,
     align(center)[
-      #set text(size: 17pt)
+      #set text(size: 16pt)
       *#name* —— #role
     ],
   )
-  #let archarrow() = align(center, text(size: 22pt, fill: rgb("#7A7A7A"))[↓])
+  #let archarrow() = text(size: 20pt, fill: rgb("#7A7A7A"))[↓]
 
   #block(
-    width: 88%,
-    grid(
-      columns: (1fr, 1fr),
-      gutter: (3em, 8pt),
-      archbox([api], [前端调用], modtones.at(0)),
-      archbox([db], [操作数据库], modtones.at(1)),
-      archarrow(),
-      archarrow(),
-      grid.cell(
-        colspan: 2,
-        align(center, block(width: 64%, archbox([service], [编排流程], modtones.at(2)))),
+    width: 90%,
+    stack(
+      dir: ttb,
+      spacing: 4pt,
+      align(center, block(width: 46%, archbox([api], [前端调用], modtones.at(0)))),
+      align(center, archarrow()),
+      align(center, block(width: 66%, archbox([service], [编排流程], modtones.at(1)))),
+      grid(
+        columns: (1fr, 1fr),
+        gutter: (5em, 0pt),
+        align(center, archarrow()),
+        align(center, archarrow()),
       ),
-      grid.cell(colspan: 2, archarrow()),
-      grid.cell(
-        colspan: 2,
-        align(center, block(width: 46%, archbox([domain], [领域规则], modtones.at(3)))),
+      grid(
+        columns: (1fr, 1fr),
+        gutter: (5em, 0pt),
+        align(center, block(width: 86%, archbox([domain], [领域规则], modtones.at(2)))),
+        align(center, block(width: 86%, archbox([db], [操作数据库], modtones.at(3)))),
       ),
     ),
   )
-  #v(6pt)
+  #v(8pt)
   #align(center)[
-    #set text(size: 18pt)
-    入口只管「怎么进来」，编排只管「按什么顺序做」，
+    #set text(size: 16pt)
+    `api` 调 `service`，`service` 调 `domain` 与 `db` —— 没有谁绕过编排。
   ]
   #align(center)[
-    #set text(size: 18pt)
-    领域只管「判断对不对」，持久化只管「存哪里」。
+    #set text(size: 16pt)
+    `db` 实现的接口声明在 `domain` 侧：这条反向依赖由接口挡住。
   ]
 ]
 
-== 入口两个：api 与 db
+== 两端：api 与 db
 
 #columns()[
-  #set text(size: 15pt)
+  #set text(size: 16pt)
 
   *api —— 前端调用，接入层*
 
-  把外部请求翻成用例调用，再把结果翻回对外契约。
+  把外部请求翻成用例调用，再把结果翻回契约。
 
   - 该做：协议适配、身份与权限校验、入参校验、错误码映射、序列化、幂等键
   - 不该做：业务判断、跨资源的流程控制、直接拼 SQL 或碰 ORM
   - 判据：换一种传输协议，业务逻辑一行都不用改
 
   #colbreak()
-  #set text(size: 15pt)
+  #set text(size: 16pt)
 
   *db —— 操作数据库，持久化访问*
 
-  在对象与存储之间转换，管住查询与写入的细节。
+  在对象与存储之间转换，管住读写细节。
 
   - 该做：CRUD、查询条件组装、索引友好、连接与批量、存储层的事务原语
   - 不该做：业务规则校验（余额不能为负）、跨聚合的流程
   - 判据：把关系库换成文档库，改动止步于这一层
 ]
 
-== 中间两个：service 与 domain
+== 流程与规则：service 与 domain
 
 #columns()[
   #set text(size: 16pt)
@@ -894,22 +1015,22 @@
 #columns()[
   #set text(size: 16pt)
 
-  *api 与 db 都指向 `service`*
+  *只有 `api` 碰得到外面*
 
+  - `api` 调 `service`：它只做翻译，不做决定
   - `api` 直连 `db` 是一条绕过编排的捷径
   - 同一条规则会被复制进每个接口，改一处漏三处
-  - 事务边界无法统一，缓存与幂等无处安放
-  - 收敛到 `service`，横切逻辑（事务、审计、限流、事件）才有唯一挂载点
+  - 事务、审计、限流、事件，只有 `service` 一个挂载点
 
   #colbreak()
   #set text(size: 16pt)
 
-  *`service` 指向 `domain`，`domain` 没有出边*
+  *`service` 往下分两路，`domain` 没有出边*
 
-  - `domain` 只回答「业务上是否允许」，不问谁触发、存哪里
-  - 反向依赖会把规则与调用场景、存储结构绑死
-  - 需要的能力以接口声明在领域侧，由 `db` 实现 —— 这是依赖倒置
-  - 零出边换来三项：脱离环境可跑、存储可换、编译期就发现越界
+  - 判断归 `domain`，存取归 `db`，顺序与事务留在 `service`
+  - `service` 只认接口：换库、换协议，它不必改
+  - `domain` 只回答「业务上是否允许」，无 IO、无出边
+  - `db` 实现的接口声明在领域侧 —— 依赖倒置，`domain` 不必知道 `db`
 ]
 
 == 这条链路换来的五个性质
@@ -925,14 +1046,15 @@
       ([事务清晰], [边界唯一地落在 `service`，不散在接口或 DAO 里]),
       ([故障可定位], [规则错→`domain`，流程错→`service`，数据错→`db`，契约错→`api`]),
     ),
-    2,
+    (0.32fr, 1.68fr),
+    inset: (x: 0.7em, y: 0.3em),
   )
 ]
 
 == 五种退化形态
 
 #align(center + horizon)[
-  #set text(size: 15pt)
+  #set text(size: 16pt)
   #tableq(
     (
       ([退化], [在代码里长什么样]),
@@ -942,10 +1064,11 @@
       ([双向依赖], [`api` 与 `service` 互相回调，成环后任何一层都无法独立发布]),
       ([编排过重], [`service` 里堆满 `if/else` 业务判断，判断本该属于 `domain`]),
     ),
-    2,
+    (auto, auto),
+    inset: (x: 0.7em, y: 0.3em),
   )
   \
-  #set text(size: 17pt)
+  #set text(size: 16pt)
   五种退化指向同一件事：*流程与规则又糊在一起了*。
 ]
 
@@ -962,10 +1085,11 @@
       ([`domain`], [实体 / 内层核心], [领域层], [Model 的业务部分]),
     ),
     4,
+    inset: (x: 0.7em, y: 0.3em),
   )
   \
 
-  #set text(size: 17pt)
+  #set text(size: 16pt)
   MVC 把流程与规则一起塞进 Model；这里拆成两层 ——\
   *流程会变，规则相对稳定，变化频率不同就该分开。*
 ]
@@ -989,6 +1113,13 @@
   - 新增一个接口时，`domain` 与 `db` 的改动量为 0 或接近 0
 ]
 
+#v(12pt)
+
+#align(center)[
+  #set text(size: 16pt)
+  *课后作业*：拿你手上一个真项目，画出这四层、标出所有环 —— 找不到环，说明它已经够干净。
+]
+
 = 小结
 
 == 掌握度自查
@@ -1009,10 +1140,10 @@
   - ✓ 拆到能用一句话验收的粒度
   - ✓ 知道哪些结论必须人看
 
-  #v(14pt)
+  #v(10pt)
   #set text(size: 16pt)
-  检验只有一条：*换个人照你的步骤做，\
-  能不能得到同样的结果*。
+  检验只有一条：*换个人照做，\
+  能否得到同样的结果*。
 
   #colbreak()
   #set text(size: 16pt)
@@ -1041,7 +1172,7 @@
 == 带回家的一句话
 
 #align(center + horizon)[
-  #set text(size: 25pt)
+  #set text(size: 24pt)
 
   提示词是*这一次*的说清，\
   Skill 是*下一次*的复用。
