@@ -9,7 +9,6 @@
 )
 #codly(number-format: none)
 
-
 = 编程设计
 
 == 三堂课，一条主线
@@ -1181,10 +1180,10 @@
       #flowchart(
         dir: ttb,
         gap: (6em, 2.4em),
-        node("api", (0.5, 0), [`api` —— 前端调用], fill: modtones.at(0).fill, stroke: modtones.at(0).stroke),
-        node("svc", (0.5, 1), [`service` —— 编排流程], fill: modtones.at(1).fill, stroke: modtones.at(1).stroke),
-        node("dom", (0, 2), [`domain` —— 领域规则], fill: modtones.at(2).fill, stroke: modtones.at(2).stroke),
-        node("inf", (1, 2), [`infra` —— 存储与外部], fill: modtones.at(3).fill, stroke: modtones.at(3).stroke),
+        node("api", (0.5, 0), [`api` —— 前端调用], ..modtones.at(0)),
+        node("svc", (0.5, 1), [`service` —— 编排流程], ..modtones.at(1)),
+        node("dom", (0, 2), [`domain` —— 领域规则], ..modtones.at(2)),
+        node("inf", (1, 2), [`infra` —— 存储与外部], ..modtones.at(3)),
         edge("api", "svc"),
         edge("svc", "dom"),
         edge("svc", "inf"),
@@ -1255,7 +1254,7 @@
     #grid(
       columns: (1fr, 1fr),
       gutter: 1.6em,
-[
+      [
         #align(center)[#set text(size: 15pt)
           *运行时 · 调用* #text(size: 12pt, fill: luma(110))[（实线：谁调谁）]]
 
@@ -1265,11 +1264,11 @@
           #set text(size: 15pt)
           #flowchart(
             dir: ttb,
-            gap: (2.6em, 1.9em),
-          node("api", (0.5, 0), [`api`], fill: modtones.at(0).fill, stroke: modtones.at(0).stroke, width: 4.2em),
-          node("svc", (0.5, 1), [`service`], fill: modtones.at(1).fill, stroke: modtones.at(1).stroke, width: 7.6em),
-          node("dom", (0, 2), [`domain`], fill: modtones.at(2).fill, stroke: modtones.at(2).stroke),
-          node("inf", (1, 2), [`infra`], fill: modtones.at(3).fill, stroke: modtones.at(3).stroke),
+            gap: (2em, 1.9em),
+            node("api", (0.5, 0), [`api`], ..modtones.at(0), width: 4.2em),
+            node("svc", (0.5, 1), [`service`], ..modtones.at(1), width: 8em),
+            node("dom", (0, 2), [`domain`], ..modtones.at(2), width: 5em),
+            node("inf", (1, 2), [`infra`], ..modtones.at(3), width: 5em),
             edge("api", "svc"),
             edge("svc", "dom"),
             edge("svc", "inf"),
@@ -1277,7 +1276,7 @@
         ]
       ],
 
-[
+      [
         #align(center)[#set text(size: 15pt)
           *编译期 · 依赖* #text(size: 12pt, fill: luma(110))[（虚线：谁 import 谁）]]
 
@@ -1287,11 +1286,11 @@
           #set text(size: 15pt)
           #flowchart(
             dir: ttb,
-            gap: (2.6em, 1.9em),
-          node("api", (0.5, 0), [`api`], fill: modtones.at(0).fill, stroke: modtones.at(0).stroke, width: 4.2em),
-          node("svc", (0.5, 1), [`service`], fill: modtones.at(1).fill, stroke: modtones.at(1).stroke, width: 7.6em),
-          node("dom", (0, 2), [`domain`], fill: modtones.at(2).fill, stroke: modtones.at(2).stroke),
-          node("inf", (1, 2), [`infra`], fill: modtones.at(3).fill, stroke: modtones.at(3).stroke),
+            gap: (2em, 1.9em),
+            node("api", (0.5, 0), [`api`], ..modtones.at(0), width: 4.2em),
+            node("svc", (0.5, 1), [`service`], ..modtones.at(1), width: 8em),
+            node("dom", (0, 2), [`domain`], ..modtones.at(2), width: 5em),
+            node("inf", (1, 2), [`infra`], ..modtones.at(3), width: 5em),
             edge("api", "svc", dash: "dashed"),
             edge("svc", "dom", dash: "dashed"),
             edge("inf", "dom", dash: "dashed"),
