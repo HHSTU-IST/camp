@@ -10,88 +10,51 @@
 #codly(number-format: none)
 
 
-// 章节开头的设问条：替代原先把设问单独占一页的做法
-#let qband(q) = block(
-  width: 100%,
-  fill: rgb("#EAF2FF"),
-  stroke: (left: 4pt + rgb("#2E6BD6"), top: none, bottom: none, right: none),
-  radius: 0pt,
-  inset: (x: 12pt, y: 6pt),
-)[
-  #set text(size: 17pt)
-  #text(fill: rgb("#16406F"))[#q]
-]
-
-// 依赖图共用的箭头：实线表调用，虚线表 import
-#let arrow-gray = rgb("#5F6673")
-#let varrow(dashed: false, h: 44pt) = box(width: 100%, height: h)[
-  #place(top + center, line(length: h - 7pt, angle: 90deg, stroke: (
-    thickness: 1.2pt,
-    paint: arrow-gray,
-    dash: if dashed { "dashed" } else { none },
-  )))
-  #place(bottom + center, polygon(
-    (0pt, 0pt),
-    (7pt, 0pt),
-    (3.5pt, 6pt),
-    fill: arrow-gray,
-  ))
-]
-#let harrow(w: 2.6em, dashed: false) = box(width: w, height: 10pt)[
-  #place(top + left, line(start: (w - 1pt, 5pt), end: (8pt, 5pt), stroke: (
-    thickness: 1.2pt,
-    paint: arrow-gray,
-    dash: if dashed { "dashed" } else { none },
-  )))
-  #place(top + left, polygon(
-    (9pt, 1pt),
-    (9pt, 9pt),
-    (1.5pt, 5pt),
-    fill: arrow-gray,
-  ))
-]
-
 = 编程设计
 
 == 三堂课，一条主线
 
 #align(center + horizon)[
   #block(width: 100%)[#grid(
-      columns: (1fr, 1fr),
-      gutter: 2.4em,
-      [
-        #set text(size: 14pt)
-        #tableq(
-          (
-            ([课程], [回答什么问题], [交付物]),
-            ([编程思维], [为什么要自动化], [能重放的命令]),
-            ([编程环境], [在哪儿写、用什么写], [一层层配置]),
-            ([*编程设计*], [把意图说清、把流程留下], [提示词与 Skill]),
-          ),
-          (0.72fr, 1.35fr, 1fr),
-          inset: (x: 0.4em, y: 0.32em),
-        )
+    columns: (1fr, 1fr),
+    gutter: 2.4em,
+    [
+      #set text(size: 14pt)
+      #tableq(
+        (
+          ([课程], [回答什么问题], [交付物]),
+          ([编程思维], [为什么要自动化], [能重放的命令]),
+          ([编程环境], [在哪儿写、用什么写], [一层层配置]),
+          ([*编程设计*], [把意图说清、流程留下], [提示词与 Skill]),
+        ),
+        (0.72fr, 1.35fr, 1fr),
+        inset: (x: 0.4em, y: 0.32em),
+      )
 
-        #v(4pt)
-        前两课管*你和机器*，这一课管*你和 AI*。
-      ],
-      [
-        #set text(size: 14pt)
-        #tableq(
-          (
-            ([], [对话], [接口]),
-            ([背景], [每次重新解释], [写在固定位置]),
-            ([结果], [看你当时的状态], [换谁跑都差不多]),
-            ([复用], [留在聊天记录], [沉淀成 Skill]),
-          ),
-          (0.42fr, 1.05fr, 1.2fr),
-          inset: (x: 0.35em, y: 0.32em),
-        )
+      #v(4pt)
+      前两课管*你和机器*，这一课管*你和 AI*。
+    ],
+    [
+      #set text(size: 14pt)
+      #tableq(
+        (
+          ([], [对话], [接口]),
+          ([背景], [每次重新解释], [写在固定位置]),
+          ([结果], [看你当时的状态], [换谁跑都差不多]),
+          ([复用], [留在聊天记录], [沉淀成 Skill]),
+        ),
+        (0.42fr, 1.05fr, 1.2fr),
+        inset: (x: 0.35em, y: 0.32em),
+      )
 
-        #v(4pt)
-        目标不是「会聊天」，是把话说成*能重复执行的规格*。
-      ],
-    )]
+      #v(4pt)
+      目标不是「会聊天」，是把话说成*能重复执行的规格*。
+    ],
+  )]
+
+  #v(8pt)
+  #align(center)[#set text(size: 13.5pt)
+    课后你手上会有三样东西：一条改过的提示词、一个能跑的自建 Skill、一张自己项目的四层图。]
 ]
 
 == 三天走完的一门课
@@ -99,7 +62,11 @@
 #align(center)[
   #modgrid((
     (title: [模块一], topic: [提示词与工作流], note: [说清、拆开、验收]),
-    (title: [模块二], topic: [Skill 分类·设计·组织], note: [包怎么长、住哪、怎么验]),
+    (
+      title: [模块二],
+      topic: [Skill 分类·设计·组织],
+      note: [包怎么长、住哪、怎么验],
+    ),
     (title: [模块三], topic: [代码里的分层], note: [流程与规则分开]),
   ))
 ]
@@ -236,7 +203,7 @@
   #[
     #set text(size: 12pt)
     #tip[
-      约束与输出单独成段：位置在任务之后、结尾之前，长上下文里最不容易被丢掉。
+      这份成品就是模板：换材料、换任务，不换结构。五段的位置本身就是提示词的样子。
     ]
   ]
 
@@ -280,7 +247,7 @@
       ([语气好一点], [不确定], [不用感叹号，不用「非常」]),
       ([结构清晰], [不确定], [分三级标题，每级不超过四条]),
     ),
-    (0.62fr, 0.85fr, 1.65fr),
+    (0.8fr, 0.85fr, 1.55fr),
     inset: (x: 0.4em, y: 0.3em),
   )
 
@@ -392,7 +359,7 @@
 
   *三层保障*
 
-  - *约束解码*：能开 JSON 模式就开，语法层就错不了
+  - *约束解码*：能开 JSON 模式就开，语法层就错不了（function calling 同理：schema 你给，参数它填）
   - *程序校验*：解析 + 必填 + 类型，失败把报错原样回灌
   - *有限重试*：上限两次，仍失败降级到人工
 
@@ -450,7 +417,12 @@
   - 一个 Skill 正文 100–200 行 ≈ 2–4k token
   - 50 个 Skill 的索引（name + 描述）≈ 3k token
   - 一次长对话 100k token 里，中段信息最易被忽略
-  - 每多一段无关材料，命中率就再降一点
+
+  #v(4pt)
+  *一条工程上的红利*
+
+  - 前缀缓存：稳定的规则放最前，命中部分按折扣计费
+  - 所以「规则在前、材料在后」不只是为了不丢，也是为了省钱
 
   #v(4pt)
   *所以分层不是洁癖*
@@ -849,9 +821,7 @@
 
 == 写给机器读，长文往下沉
 
-#columns(2, gutter: 1.8em)[
-  #set text(size: 13pt)
-
+#align(center)[#set text(size: 12.5pt)
   #tableq(
     (
       ([人读的写法], [Agent 读的写法]),
@@ -861,43 +831,54 @@
       ([详见文档], [读 `references/xxx.md` 第 2 节]),
       ([多轮迭代效果更好], [最多重试 2 次，仍失败则报错退出]),
     ),
-    (0.95fr, 1.15fr),
-    inset: (x: 0.4em, y: 0.3em),
-  )
+    (0.78fr, 1.22fr),
+    inset: (x: 0.5em, y: 0.3em),
+  )]
 
-  #v(4pt)
-  #set text(size: 13.5pt)
-  祈使句、可执行、带判据；不铺垫、不修辞、不写「众所周知」。
+#v(4pt)
 
-  #colbreak()
-  #set text(size: 13.5pt)
+#align(center)[#set text(size: 13.5pt)
+  祈使句、可执行、带判据；不铺垫、不修辞、不写「众所周知」。]
 
-  *该下沉的*
+#v(8pt)
 
-  - 字段表、协议、完整示例：查一次就够
-  - 一个文件一个主题，文件名说清里面是什么
-  - 正文写「何时读它」，不是「详见附录」
+#grid(
+  columns: (1fr, 1fr, 1fr),
+  gutter: 1.8em,
+  [
+    #set text(size: 13pt)
+    *该下沉的*
 
-  *不许下沉的*
+    - 字段表、协议、完整示例：查一次就够
+    - 一个文件一个主题
+    - 正文写「何时读它」
+  ],
+  [
+    #set text(size: 13pt)
+    *不许下沉的*
 
-  - 步骤本身：拆进 `references/` 等于把地图藏起来
-  - 完成判据与铁律：必须第一屏就看见
+    - 步骤本身：拆进 refs 等于藏地图
+    - 完成判据与铁律：第一屏就要看见
+  ],
+  [
+    #set text(size: 13pt)
 
-  #[
-    #set text(size: 11.5pt)
-    ```text
-    SKILL.md
-    references/
-      format.md      填表时读
-      recipe.md      选型时读
-    ```
-  ]
+    #[
+      #show raw: set text(font: ("Cascadia Mono", "Consolas"))
+      #set text(size: 11.5pt)
+      ```text
+      SKILL.md
+      refs/format.md   填表时读
+      refs/recipe.md   选型时读
+      ```
+    ]
 
-  #[
-    #set text(size: 12pt)
-    #warning[正文超过 200 行，就该往外拆一个文件。]
-  ]
-]
+    #[
+      #set text(size: 11.5pt)
+      #warning[正文超过 200 行就往外拆。]
+    ]
+  ],
+)
 
 == 自检与禁令：让包自己证明自己
 
@@ -925,9 +906,9 @@
   #tableq(
     (
       ([禁令], [违反后的症状], [正确写法]),
-      ([写死本机路径], [换机器就断，且错得无声], [`<this skill dir>`、`~`]),
-      ([用第三方库], [别人装不上，门禁跑不起来], [只用标准库]),
-      ([为变绿降规则], [规则表变摆设], [放宽要记录，内容不放宽]),
+      ([写死本机路径], [换机器就断，错得无声], [`<this skill dir>`、`~`]),
+      ([用第三方库], [别人装不上], [只用标准库]),
+      ([为变绿降规则], [规则表变摆设], [放宽要记录]),
     ),
     (0.85fr, 1.3fr, 1.05fr),
     inset: (x: 0.35em, y: 0.32em),
@@ -1069,8 +1050,8 @@
 
 #v(6pt)
 
-#align(center)[#block(width: 92%)[
-  #set text(size: 11.5pt)
+#align(center)[#block(width: 100%)[
+  #set text(size: 12.5pt)
   ```text
   [ ] 输出里有它规定的字段（而不是像它规定的）
   [ ] 运行日志里出现 references/format.md 的读取
@@ -1132,9 +1113,19 @@
   #tableq(
     (
       ([对象], [切在哪], [切出几块], [判据]),
-      ([提示词], [决策点], [角色、任务、输入、约束、输出], [每块答一个不同的问题]),
+      (
+        [提示词],
+        [决策点],
+        [角色、任务、输入、约束、输出],
+        [每块答一个不同的问题],
+      ),
       ([Skill], [是否进上下文], [骨架、引用、脚本、资产], [不读它就不占位]),
-      ([代码], [IO 与变更频率], [`api` / `service` / `domain` / `infra`], [换一边不动另一边]),
+      (
+        [代码],
+        [IO 与变更频率],
+        [`api` / `service` / `domain` / `infra`],
+        [换一边不动另一边],
+      ),
     ),
     (0.62fr, 0.95fr, 1.55fr, 1.1fr),
     inset: (x: 0.5em, y: 0.35em),
@@ -1184,71 +1175,41 @@
 == 四类角色，一条调用链
 
 #align(center + horizon)[
-  #let archbox(name, role, tone) = block(
-    fill: tone.fill,
-    stroke: tone.stroke,
-    inset: (x: 12pt, y: 5pt),
-    radius: 12pt,
-    width: 100%,
-    align(center)[
+  #block(width: 100%)[
+    #align(center)[
       #set text(size: 15pt)
-      *#name* —— #role
-    ],
-  )
+      #flowchart(
+        dir: ttb,
+        gap: (6em, 2.4em),
+        node("api", (0.5, 0), [`api` —— 前端调用], fill: modtones.at(0).fill, stroke: modtones.at(0).stroke),
+        node("svc", (0.5, 1), [`service` —— 编排流程], fill: modtones.at(1).fill, stroke: modtones.at(1).stroke),
+        node("dom", (0, 2), [`domain` —— 领域规则], fill: modtones.at(2).fill, stroke: modtones.at(2).stroke),
+        node("inf", (1, 2), [`infra` —— 存储与外部], fill: modtones.at(3).fill, stroke: modtones.at(3).stroke),
+        edge("api", "svc"),
+        edge("svc", "dom"),
+        edge("svc", "inf"),
+      )
+    ]
 
-  #block(
-    width: 88%,
-    stack(
-      dir: ttb,
-      spacing: 3pt,
-      align(center, block(width: 42%, archbox(
-        [api],
-        [前端调用],
-        modtones.at(0),
-      ))),
-      varrow(h: 30pt),
-      align(center, block(width: 62%, archbox(
-        [service],
-        [编排流程],
-        modtones.at(1),
-      ))),
-      grid(
-        columns: (1fr, 1fr),
-        gutter: (5em, 0pt),
-        varrow(h: 30pt), varrow(h: 30pt),
-      ),
-      grid(
-        columns: (1fr, 1fr),
-        gutter: (5em, 0pt),
-        align(center, block(width: 82%, archbox(
-          [domain],
-          [领域规则],
-          modtones.at(2),
-        ))),
-        align(center, block(width: 82%, archbox(
-          [infra],
-          [存储与外部],
-          modtones.at(3),
-        ))),
-      ),
-    ),
-  )
-  #v(4pt)
+    #v(8pt)
 
-  #set text(size: 13pt)
-  `api` 调 `service`，`service` 调 `domain` 与 `infra` —— 没有谁绕过编排。
+    #align(center)[#set text(size: 13pt)
+      `api` 调 `service`，`service` 调 `domain` 与 `infra` —— 没有谁绕过编排。]
 
-  #align(center)[#block(width: 80%)[
-    #set text(size: 11.5pt)
-    ```text
-    POST /orders/42/refund  {"cents": 3000}
-      api      验 token、校验 body → service.refund(42, 3000)
-      service  开事务 → domain 判规则 → infra 落库
-      domain   refunded + 3000 > paid ? 拒绝 : 记账
-      infra    update orders set refunded = ... → 1 行
-      service 提交 → api 映成 200 {"refunded": 3000}
-    ```
-  ]]
+    #v(8pt)
+
+    #align(center)[#block(width: 78%)[
+      #set text(size: 11.5pt)
+      ```text
+      POST /orders/42/refund  {"cents": 3000}
+        api      验 token、校验 body → service.refund(42, 3000)
+        service  开事务 → domain 判规则 → infra 落库
+        domain   refunded + 3000 > paid ? 拒绝 : 记账
+        infra    update orders set refunded = ... → 1 行
+        service 提交 → api 映成 200 {"refunded": 3000}
+      ```
+    ]]
+  ]
 ]
 
 == 调用方向与依赖方向，不是一回事
@@ -1289,75 +1250,59 @@
 
 == 同一组方框，两套箭头
 
-#let abox(name, tone, w: 70%) = block(
-  width: w,
-  fill: tone.fill,
-  stroke: tone.stroke,
-  inset: (x: 5pt, y: 5pt),
-  radius: 9pt,
-  align(center)[#set text(size: 15pt)
-    #name],
-)
-#let fighead(t, sub) = align(center)[
-  #box(fill: rgb("#F4F6F9"), inset: (x: 8pt, y: 2pt), radius: 4pt)[#set text(
-      size: 15pt,
-    )
-    *#t* #text(fill: arrow-gray, size: 12.5pt)[#sub]]
-]
-
 #align(center + horizon)[
-  #block(width: 100%)[#grid(
+  #block(width: 100%)[
+    #grid(
       columns: (1fr, 1fr),
-      gutter: 2.2em,
-      [
-        #fighead([运行时 · 调用], [（实线：谁调谁）])
+      gutter: 1.6em,
+[
+        #align(center)[#set text(size: 15pt)
+          *运行时 · 调用* #text(size: 12pt, fill: luma(110))[（实线：谁调谁）]]
+
         #v(4pt)
-        #stack(
-          dir: ttb,
-          spacing: 0pt,
-          align(center, abox([`api`], modtones.at(0), w: 48%)),
-          varrow(h: 62pt),
-          align(center, abox([`service`], modtones.at(1), w: 76%)),
-          grid(
-            columns: (1fr, 2.6em, 1fr),
-            gutter: 0pt,
-            varrow(h: 62pt), box(width: 2.6em, height: 62pt), varrow(h: 62pt),
-          ),
-          grid(
-            columns: (1fr, 2.6em, 1fr),
-            gutter: 0pt,
-            align(center, abox([`domain`], modtones.at(2), w: 100%)),
-            [],
-            align(center, abox([`infra`], modtones.at(3), w: 100%)),
-          ),
-        )
+
+        #align(center)[
+          #set text(size: 15pt)
+          #flowchart(
+            dir: ttb,
+            gap: (2.6em, 1.9em),
+          node("api", (0.5, 0), [`api`], fill: modtones.at(0).fill, stroke: modtones.at(0).stroke, width: 4.2em),
+          node("svc", (0.5, 1), [`service`], fill: modtones.at(1).fill, stroke: modtones.at(1).stroke, width: 7.6em),
+          node("dom", (0, 2), [`domain`], fill: modtones.at(2).fill, stroke: modtones.at(2).stroke),
+          node("inf", (1, 2), [`infra`], fill: modtones.at(3).fill, stroke: modtones.at(3).stroke),
+            edge("api", "svc"),
+            edge("svc", "dom"),
+            edge("svc", "inf"),
+          )
+        ]
       ],
-      [
-        #fighead([编译期 · 依赖], [（虚线：谁 import 谁）])
+
+[
+        #align(center)[#set text(size: 15pt)
+          *编译期 · 依赖* #text(size: 12pt, fill: luma(110))[（虚线：谁 import 谁）]]
+
         #v(4pt)
-        #stack(
-          dir: ttb,
-          spacing: 0pt,
-          align(center, abox([`api`], modtones.at(0), w: 48%)),
-          varrow(dashed: true, h: 62pt),
-          align(center, abox([`service`], modtones.at(1), w: 76%)),
-          grid(
-            columns: (1fr, 2.6em, 1fr),
-            gutter: 0pt,
-            varrow(dashed: true, h: 62pt), [], [],
-          ),
-          grid(
-            columns: (1fr, 2.6em, 1fr),
-            gutter: 0pt,
-            align(center, abox([`domain`], modtones.at(2), w: 100%)),
-            harrow(dashed: true),
-            align(center, abox([`infra`], modtones.at(3), w: 100%)),
-          ),
-        )
+
+        #align(center)[
+          #set text(size: 15pt)
+          #flowchart(
+            dir: ttb,
+            gap: (2.6em, 1.9em),
+          node("api", (0.5, 0), [`api`], fill: modtones.at(0).fill, stroke: modtones.at(0).stroke, width: 4.2em),
+          node("svc", (0.5, 1), [`service`], fill: modtones.at(1).fill, stroke: modtones.at(1).stroke, width: 7.6em),
+          node("dom", (0, 2), [`domain`], fill: modtones.at(2).fill, stroke: modtones.at(2).stroke),
+          node("inf", (1, 2), [`infra`], fill: modtones.at(3).fill, stroke: modtones.at(3).stroke),
+            edge("api", "svc", dash: "dashed"),
+            edge("svc", "dom", dash: "dashed"),
+            edge("inf", "dom", dash: "dashed"),
+          )
+        ]
       ],
     )
+
     #v(12pt)
-    #align(center)[#set text(size: 15pt)
+
+    #align(center)[#set text(size: 14pt)
       左图 `service` 直连 `infra`；右图这条边消失，换成 `infra → domain`。\
       两套箭头不重合的地方，*就是依赖倒置*。]
   ]
@@ -1420,6 +1365,7 @@
           - 判据：方法名是一句业务话，读起来像流程说明
         ]
       ],
+
       [
         #align(left)[
           #set text(size: 13pt)
@@ -1712,7 +1658,7 @@
   - ✓ 说出三类 Skill 各自被审什么
   - ✓ 按需建目录，长规范下沉到 `references/`
   - ✓ 写出 40 字内、能被触发的 `description`
-  - ✓ 照 3.8 的骨架写出一份完整 `SKILL.md`
+  - ✓ 照 3.5 的骨架写出一份完整 `SKILL.md`
   - ✓ 用链接接到仓库，保持单一真源
 
   #v(4pt)
