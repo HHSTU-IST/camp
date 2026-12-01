@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#import "@preview/codly:1.3.0": codly
+#import "@preview/codly:2.0.0": codly
 #import "@preview/typart:0.3.0": *
 #show: touying-quick.with(
   title: "编程设计",
