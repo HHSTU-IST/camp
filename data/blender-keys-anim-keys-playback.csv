@@ -1,0 +1,7 @@
+触发键,功能键,作用
+I,,插入关键帧
+I,Alt,删除关键帧
+K,Shift,设置当前键控组
+Space,,播放动画
+Space,Shift+Ctrl,反向播放
+F12,Ctrl,渲染动画

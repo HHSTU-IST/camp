@@ -1,0 +1,4 @@
+触发键,功能键,作用
+C,Ctrl,复制 Python 命令
+C,Shift+Ctrl,复制数据路径
+C,Shift+Ctrl+Alt,复制完整数据路径

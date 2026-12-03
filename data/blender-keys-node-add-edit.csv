@@ -1,0 +1,12 @@
+触发键,功能键,作用
+A,Shift,添加节点
+S,Shift,替换节点 Swap
+D,Shift,复制节点
+D,Ctrl+Shift,复制并保留输入
+X,,删除节点
+X,Ctrl,删除并自动连线
+M,,静音 Mute
+H,,折叠节点
+H,Ctrl,隐藏未用插槽
+H,Shift,切换预览
+F,Ctrl,查找节点

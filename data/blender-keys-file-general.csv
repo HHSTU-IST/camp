@@ -1,0 +1,10 @@
+触发键,功能键,作用
+C/V,Ctrl,复制 / 粘贴
+N,Ctrl,新建文件
+O,Ctrl,打开文件
+O,Shift+Ctrl,最近打开
+S,Ctrl,保存
+S,Shift+Ctrl,另存为
+Z,Ctrl,撤销
+Z,Ctrl+Shift,重做
+Q,Ctrl,退出

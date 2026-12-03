@@ -1,0 +1,8 @@
+触发键,功能键,作用
+X,Ctrl,融并
+J,Alt,三角面转四边面
+T,Ctrl,三角化
+N,Shift,法线朝外
+N,Ctrl+Shift,法线朝内
+P,Ctrl,建立顶点父级
+U,,UV 展开菜单

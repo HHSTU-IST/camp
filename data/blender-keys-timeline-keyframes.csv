@@ -1,0 +1,14 @@
+触发键,功能键,作用
+I,,插入关键帧
+X,,删除关键帧
+D,Shift,复制关键帧
+C,Ctrl,复制
+V,Ctrl,粘贴
+V,Ctrl+Shift,翻转粘贴
+T,,插值方式
+E,Ctrl,缓动方式
+V,,手柄类型
+R,,关键帧类型
+E,Shift,外插方式
+S,Shift,吸附饼菜单
+M,Ctrl,镜像关键帧

@@ -45,3 +45,48 @@
       ]
     }),
 )
+
+
+// 键帽序列：`Ctrl+B | Ctrl+V` 按 `|` 分成几组，组间用 `/` 连接。
+#let keyseq(s) = (
+  s.split("|").map(p => kbd(p.trim())).join([#h(0.25em)/#h(0.25em)])
+)
+
+// 把一份快捷键 CSV 按 `---` 行切成一张一张表（首行是表头）。
+// 表已按标题拆成单独文件，这里主要给 `---` 分组的旧数据留后路。
+#let keysplit(data) = {
+  let pages = ()
+  let cur = ()
+  for r in data.slice(1) {
+    if r.at(0) == "---" {
+      pages.push(cur)
+      cur = ()
+    } else {
+      cur.push(r)
+    }
+  }
+  pages.push(cur)
+  pages
+}
+
+// 三列键位表：触发键 / 功能键 / 作用。一份 CSV 一张表，表头固定三列。
+#let key3(data, index: 0) = [
+  #let rows = keysplit(data).at(index)
+  #align(left, table(
+    columns: 3,
+    column-gutter: 0.6em,
+    inset: 0.4em,
+    align: (center + horizon, center + horizon, left + horizon),
+    stroke: table-three-line(rgb("000")),
+    [触发键],
+    [功能键],
+    [作用],
+    ..rows
+      .map(r => (
+        keyseq(r.at(0)),
+        if r.len() > 1 and r.at(1) != "" { keyseq(r.at(1)) } else { [] },
+        if r.len() > 2 { r.at(2) } else { "" },
+      ))
+      .flatten(),
+  ))
+]

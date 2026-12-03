@@ -1,0 +1,12 @@
+触发键,功能键,作用
+G G,,边滑动
+V,Shift,顶点滑动
+E,Shift,边折痕
+S,Alt,收缩 / 展平
+S,Ctrl+Shift+Alt,切变
+W,Shift,弯曲
+M,Ctrl,镜像
+V,,撕裂
+V,Alt,撕裂并填充
+Y,,拆分
+P,,分离

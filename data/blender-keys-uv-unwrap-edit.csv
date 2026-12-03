@@ -1,0 +1,13 @@
+触发键,功能键,作用
+U,,展开菜单
+E,Ctrl,标记缝合边
+P,,钉住 Pinned
+P,Alt,取消钉住
+P,Shift,选中已钉住
+V,Alt,缝合 Stitch
+V,,撕裂 Rip
+M,,合并菜单
+M,Alt,拆分菜单
+W,Shift,对齐菜单
+M,Ctrl,镜像
+S,Shift,吸附饼菜单

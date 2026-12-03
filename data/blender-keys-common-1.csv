@@ -1,0 +1,16 @@
+触发键,功能键,作用
+G,,移动
+R,,旋转
+S,,缩放
+A,Shift,添加菜单
+X,,删除菜单
+D,Shift,复制
+A,,全选
+Tab,,物体 / 编辑模式切换
+E,,挤出
+I,,内插面
+B,Ctrl,倒角边
+R,Ctrl,环切
+Z,Ctrl,撤销
+Z,Ctrl+Shift,重做
+S,Ctrl,保存

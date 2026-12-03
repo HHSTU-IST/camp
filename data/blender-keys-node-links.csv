@@ -1,0 +1,7 @@
+触发键,功能键,作用
+J,,连接选中节点
+J,Shift,连接并替换
+RMB 拖动,Ctrl,剪断连线
+RMB 拖动,Shift,添加绕行点 Reroute
+LMB,Ctrl+Shift,连到输出（着色器节点）
+LMB,Shift+Alt,连到查看器（几何节点）

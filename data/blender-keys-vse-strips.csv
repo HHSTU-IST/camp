@@ -1,0 +1,16 @@
+触发键,功能键,作用
+G,,移动片段
+S,,滑移内容 Slip
+K,,软切 Soft cut
+K,Shift,保持切 Hold cut
+D,Shift,复制
+Delete,,删除
+S,Shift,吸附到光标
+G,Ctrl,建立元片段
+G,Ctrl+Alt,解组元片段
+R,,设置速度
+R,Ctrl,重定时 Retime
+H,Ctrl,锁定
+H,Ctrl+Alt,解锁
+H,,隐藏
+H,Alt,取消隐藏

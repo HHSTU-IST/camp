@@ -1,0 +1,11 @@
+操作,关键参数
+plane_add,size=2
+cube_add,size=2
+circle_add,radius=1、vertices=32
+uv_sphere_add,radius=1、segments=32、ring_count=16
+ico_sphere_add,radius=1、subdivisions=2
+cylinder_add,radius=1、depth=2、vertices=32
+cone_add,radius1=1、radius2=0、depth=2
+torus_add,major_radius=1、minor_radius=0.25
+grid_add,size=2、x/y_subdivisions=10
+monkey_add,size=2

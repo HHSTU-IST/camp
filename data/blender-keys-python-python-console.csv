@@ -1,0 +1,10 @@
+触发键,功能键,作用
+Tab,,缩进 / 自动补全
+Tab,Shift,反向缩进
+Return,Shift,清空当前行
+↑/↓,,历史命令
+Tab,Ctrl,插入制表符
+Home/End,,行首 / 行尾
+←/→,Ctrl,按词跳转
+Backspace,Ctrl,删除一个词
+Return,,执行
