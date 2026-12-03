@@ -51,11 +51,10 @@ winget 默认只装 VS 核心，不含 C++ 工具链；`--override` 把参数原
 `--includeRecommended` 补齐 MSVC、Windows SDK 等推荐组件，否则工具链可能不完整。
 安装需要管理员权限，winget 会提示提权；参数含义见
 [使用命令行参数安装 Visual Studio](https://learn.microsoft.com/en-us/visualstudio/install/use-command-line-parameters-to-install-visual-studio?view=vs-2022)。
-若本机已装过 VS，改用 Visual Studio Installer 的「修改」补选该工作负载，不要重复执行 `winget install`。
-装完重开终端，让 `PATH` 与 MSVC 环境变量生效。
 
-同时**不要 `source` 系统中已有的 `apt` ROS 环境**。其 setup 脚本写入的 `PYTHONPATH` 会与 conda 环境冲突，
-表现为 `ros2`、`python` 指向系统版本，或导入包时报错。
+若本机已装过 VS，改用 Visual Studio Installer 的「修改」补选该工作负载，不要重复执行 `winget install`。装完重开终端，让 `PATH` 与 MSVC 环境变量生效。
+
+同时**不要 `source` 系统中已有的 `apt` ROS 环境**。其 setup 脚本写入的 `PYTHONPATH` 会与 conda 环境冲突，表现为 `ros2`、`python` 指向系统版本，或导入包时报错。
 
 ### 2.2 安装命令
 
@@ -110,9 +109,7 @@ platforms = [{ name = "osx-latest", platform = "osx-arm64", macos = "14" }]
 pixi add ros-jazzy-desktop
 ```
 
-`pixi add` 把依赖写入 `pixi.toml` 并立即安装，同时生成记录精确版本的 `pixi.lock`。
-Pixi 默认写入 `>=1.2.3,<2.0.0` 这类约束：下限锁定当前安装版本，上限按下一个主版本，
-以便后续 `pixi update` 取到兼容的最新版本。
+`pixi add` 把依赖写入 `pixi.toml` 并立即安装，同时生成记录精确版本的 `pixi.lock`。Pixi 默认写入 `>=1.2.3,<2.0.0` 这类约束：下限锁定当前安装版本，上限按下一个主版本，以便后续 `pixi update` 取到兼容的最新版本。
 
 ### 4.2 验证
 
@@ -122,8 +119,7 @@ pixi run ros2
 pixi run rviz2
 ```
 
-`pixi run` 先激活环境再执行指定命令；`pixi shell` 则打开一个已激活环境的新 shell。
-Windows 下 `rviz2` 直接弹出原生窗口，不需要 X Server，这是与 WSL2 方案最直观的差别。
+`pixi run` 先激活环境再执行指定命令；`pixi shell` 则打开一个已激活环境的新 shell。Windows 下 `rviz2` 直接弹出原生窗口，不需要 X Server，这是与 WSL2 方案最直观的差别。
 
 ### 4.3 双终端收发测试
 
@@ -208,19 +204,12 @@ pixi run ros2 run my_python_package my_python_package_node
 
 新建工作区一律优先 LTS，本文以 Jazzy 为例。四点理由：
 
-1. **支持周期按年计**：Jazzy 到 2029-05，更新的 Lyrical 到 2031-05；普通版 Kilted 在 2026 年底
-   即结束维护，Rolling 没有稳定窗口。课件、实验代码与 CI 不必每年迁移发行版。
-2. **稳定窗口长**：发行版发布后核心包只收错误修复与非破坏性改进，LTS 把这个窗口从约 1.5 年拉长到 5 年，
-   `rclcpp` / `rclpy` 接口与 launch 写法不会中途失效；Rolling 允许原地引入破坏性变更，
-   ROS 官方也不建议用它承载长期项目。
-3. **环境可复现**：`pixi.lock` 锁定的包只在对应频道持续可用时才能重装，
-   LTS 频道存续时间长，一两年后 `pixi install` 仍能还原同一套环境。
-4. **协作与维护成本低**：同一份 `pixi.toml` 可覆盖一个项目周期或整届课程，
-   第三方包与示例材料通常也优先适配 LTS。
+1. **支持周期按年计**：Jazzy 到 2029-05，更新的 Lyrical 到 2031-05；普通版 Kilted 在 2026 年底即结束维护，Rolling 没有稳定窗口。课件、实验代码与 CI 不必每年迁移发行版。
+2. **稳定窗口长**：发行版发布后核心包只收错误修复与非破坏性改进，LTS 把这个窗口从约 1.5 年拉长到 5 年，`rclcpp` / `rclpy` 接口与 launch 写法不会中途失效；Rolling 允许原地引入破坏性变更，ROS 官方也不建议用它承载长期项目。
+3. **环境可复现**：`pixi.lock` 锁定的包只在对应频道持续可用时才能重装，LTS 频道存续时间长，一两年后 `pixi install` 仍能还原同一套环境。
+4. **协作与维护成本低**：同一份 `pixi.toml` 可覆盖一个项目周期或整届课程，第三方包与示例材料通常也优先适配 LTS。
 
-在多个 LTS 之间选 Jazzy，取的是「时间够用、资料好找」：2024-05 发布，到 2029-05 的窗口
-足以覆盖一整个课程或项目周期；更新的 Lyrical 支持到 2031-05，但第三方包适配仍在跟进，
-确认依赖齐备后按第 6.1 节替换频道与包名即可升级。
+在多个 LTS 之间选 Jazzy，取的是「时间够用、资料好找」：2024-05 发布，到 2029-05 的窗口足以覆盖一整个课程或项目周期；更新的 Lyrical 支持到 2031-05，但第三方包适配仍在跟进，确认依赖齐备后按第 6.1 节替换频道与包名即可升级。
 
 结论：需要跟进新特性时另开 `pixi shell -e rolling` 试探，主工作区始终留在 LTS 上。
 
@@ -259,8 +248,7 @@ pixi shell -e rolling
 两者都带三个 CMake 参数：
 
 - `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`：生成 `compile_commands.json`，供 VS Code 的 C++ IntelliSense 使用；
-- `-DPython_FIND_VIRTUALENV=ONLY` 与 `-DPython3_FIND_VIRTUALENV=ONLY`：强制 CMake 只用当前 Pixi 环境的 Python，
-  避免误连系统 Python。
+- `-DPython_FIND_VIRTUALENV=ONLY` 与 `-DPython3_FIND_VIRTUALENV=ONLY`：强制 CMake 只用当前 Pixi 环境的 Python，避免误连系统 Python。
 
 ## 7. VS Code 集成
 
@@ -275,8 +263,7 @@ pixi shell -e rolling
 
 > 图片没必要展示了。
 
-微软的 `ms-iot.vscode-ros` 已标记废弃，不要再按旧教程安装。原维护者已将其拆分重发，
-其中 ROS 2 版原生支持 Pixi，另提供 URDF 编辑器等配套扩展。
+微软的 `ms-iot.vscode-ros` 已标记废弃，不要再按旧教程安装。原维护者已将其拆分重发，其中 ROS 2 版原生支持 Pixi，另提供 URDF 编辑器等配套扩展。
 
 ### 7.2 挂载构建任务
 
@@ -354,15 +341,15 @@ log/
 
 ## 9. 常见问题
 
-| 级别 | 现象                                   | 原因                                                     | 处理                                                                      |
-| ---- | -------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------- |
-| 高   | `ros2` / `python` 指向系统版本         | 终端 `source` 过 `apt` ROS 的 setup，`PYTHONPATH` 被覆盖 | 新开终端，不 source 系统 ROS；统一用 `pixi run` 调用                      |
+| 级别 | 现象                                   | 原因                                                     | 处理                                                                               |
+| ---- | -------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| 高   | `ros2` / `python` 指向系统版本         | 终端 `source` 过 `apt` ROS 的 setup，`PYTHONPATH` 被覆盖 | 新开终端，不 source 系统 ROS；统一用 `pixi run` 调用                               |
 | 高   | Windows 下 `colcon build` 找不到编译器 | 缺 Visual Studio 2022 的 C++ 工作负载                    | 按 2.1 节装好后改用 VS 2022 的 Developer Command Prompt 重试，以加载 MSVC 环境变量 |
-| 中   | macOS 装的 ROS 包版本偏旧、功能缺失    | 未声明 macOS 14，Pixi 按 13 解析                         | 按 3.2 节补平台声明，重新 `pixi install`                                  |
-| 中   | Windows 上符号链接构建失败             | 用了 `--symlink-install`，权限/开发者模式受限            | 改用官方 Windows task 的 `--merge-install`                                |
-| 中   | VS Code 头文件飘红                     | 编辑器未继承 ROS 环境变量，或缺编译数据库                | 按 7.4 从 `pixi shell` 启动，再按 7.3 配置 IntelliSense                   |
-| 低   | 激活时报 `install/setup.bat` 不存在    | 首次 `colcon build` 之前该文件尚未生成                   | 先构建一次；或暂时移除 activation 段                                      |
-| 低   | `pixi update` 后行为变化               | 约束上界按下一个主版本放开，装入了新版包                 | 用 `pixi.lock` 回滚，或在 `pixi.toml` 中收紧版本                          |
+| 中   | macOS 装的 ROS 包版本偏旧、功能缺失    | 未声明 macOS 14，Pixi 按 13 解析                         | 按 3.2 节补平台声明，重新 `pixi install`                                           |
+| 中   | Windows 上符号链接构建失败             | 用了 `--symlink-install`，权限/开发者模式受限            | 改用官方 Windows task 的 `--merge-install`                                         |
+| 中   | VS Code 头文件飘红                     | 编辑器未继承 ROS 环境变量，或缺编译数据库                | 按 7.4 从 `pixi shell` 启动，再按 7.3 配置 IntelliSense                            |
+| 低   | 激活时报 `install/setup.bat` 不存在    | 首次 `colcon build` 之前该文件尚未生成                   | 先构建一次；或暂时移除 activation 段                                               |
+| 低   | `pixi update` 后行为变化               | 约束上界按下一个主版本放开，装入了新版包                 | 用 `pixi.lock` 回滚，或在 `pixi.toml` 中收紧版本                                   |
 
 ## 参考资料
 
