@@ -2,7 +2,6 @@
 #show: touying-quick.with(
   title: "Blender 基础",
   info: info-skill,
-  bgimg: bghexagon,
 )
 
 == 教学目标 <touying:hidden>
