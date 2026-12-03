@@ -883,7 +883,7 @@ Conda 是服务于 Python 和 R 的多语言包管理器，它解决了 pip 的�
 
   *① 换成国内源*
 
-  进入 MSYS2 的 UCRT64 终端，把官方镜像换成中科大镜像
+  进入 MSYS2 的 UCRT64 终端，把官方镜像换成国内镜像
 
   ```bash
   sed -i "s#https\?://mirror.msys2.org/#https://mirrors.ustc.edu.cn/msys2/#g" /etc/pacman.d/mirrorlist*
