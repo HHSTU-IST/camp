@@ -76,7 +76,7 @@
   )
 ]
 
-= Blender Python 接口
+= bpy 接口
 
 == 整体架构
 
@@ -105,13 +105,6 @@
     - 还有：`context.mode`、`context.collection`
 ])
 
-#[
-  #set text(size: 15pt)
-  #note[
-    一句话：`ops` 是「用户动作」，`data` 是「文件内容」，`context` 是「你此刻站在哪儿」。
-  ]
-]
-
 == 数据块与集合
 
 #[
@@ -119,21 +112,22 @@
 
   `bpy.data` 的每个集合都是一张「按名字索引的表」，增删查改全在数据层完成，不经过界面：
 
-  - 查：`bpy.data.objects["Cube"]`；要容错用 `.get("Cube")`，缺了返回 `None`
-  - 造：`new()` 只生成数据块，还要 `collection.objects.link()` 才进入场景
+  - 增：`new()` 只生成数据块，还要 `collection.objects.link()` 才进入场景
   - 删：`objects.remove(ob, do_unlink=True)`，后台模式下比 `select_all` + `delete` 可靠
+  - 查：`bpy.data.objects["Cube"]`；要容错用 `.get("Cube")`，缺了返回 `None`
+  - 改：重名自动加 `.001` 后缀，名字只是标签，不是唯一键
   - 存亡：`users` 归零的数据块下次存盘即被清掉，`use_fake_user = True` 能保命
-  - 命名：重名自动加 `.001` 后缀，名字只是标签，不是唯一键
 ]
-
-#[
+#columns()[
   #set text(size: 12pt)
 
   ```python
   mesh = bpy.data.meshes.new("M")            # 数据块：几何
   ob = bpy.data.objects.new("O", mesh)       # 数据块：对象
-  bpy.context.collection.objects.link(ob)    # 进场，否则场景里看不见
-
+  bpy.context.collection.objects.link(ob)    # 进场
+  ```
+  #colbreak()
+  ```python
   print("O" in bpy.data.objects)             # True
   bpy.data.objects.remove(ob, do_unlink=True)
   print("O" in bpy.data.objects)             # False
@@ -176,20 +170,22 @@
     - `abspath`：解析 `//` 这类「相对当前 `.blend` 文件」的路径
   - `bpy.app`：应用级数据与钩子
     - 版本与路径：`bpy.app.version`、`bpy.app.binary_path`
-    - 事件回调：`bpy.app.handlers`（`load_post`、`frame_change_pre`、`depsgraph_update_post` …）
+    - 事件回调：`bpy.app.handlers`
     - 定时器：`bpy.app.timers`
   - `bpy.msgbus`：数据变更订阅
     - 场景：某属性一变就响应
 ])
 
-== 脚本运行方式
+= bpy 运行
+
+== 脚本运行
 
 #[
   #set text(size: 17pt)
 
   - 界面内运行
 
-  切到 `Scripting` 工作区写脚本，`Run Script`（#kbd("Alt")#h(0.12em)+#h(0.12em)#kbd("P")）即可执行。
+  切到 `Scripting` 工作区写脚本，`Run Script`（#kbd("Alt+P")）即可执行。
 
   - 命令行无界面运行
 
@@ -202,6 +198,19 @@
   - 后台模式的限制
 
   没有 UI 就没有「当前区域」，依赖面板 / 视图的 `bpy.ops` 会失败。
+]
+
+== 事件回调
+
+`bpy.app.handlers`
+
+#columns()[
+  - `load_post`
+  - `frame_change_pre`
+  - `frame_change_post`
+  - `depsgraph_update_post`
+  #colbreak()
+
 ]
 
 == 基本图形
@@ -360,7 +369,7 @@
 
 #columns()[
   #[
-    #set text(size: 8pt)
+    #set text(size: 10pt)
     #code(read("blender/bpy_spiral.py"))
   ]
 
@@ -375,7 +384,7 @@
 
 #columns()[
   #[
-    #set text(size: 7pt)
+    #set text(size: 8pt)
     #code(read("blender/blender_mesh.py"))
   ]
   #[

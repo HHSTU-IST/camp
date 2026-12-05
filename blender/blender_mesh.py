@@ -1,5 +1,3 @@
-"""网格：顶点表 + 面索引表 → from_pydata → 形态键起浪。"""
-
 import math
 import os
 import sys
