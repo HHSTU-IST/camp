@@ -94,7 +94,7 @@
 === 数据层与上下文层
 
 #columns()[
-  // #set text(size: 18pt)
+  #set text(size: 18pt)
   - `bpy.data`：数据层
     - `.objects`
     - `.scenes`
@@ -103,6 +103,9 @@
     - `.meshes`
     - `.blend`
 
+  - 对象
+    - `.location.x`
+    - `.rotation_euler[0]`
 
   #colbreak()
   - `bpy.context`：上下文
@@ -112,7 +115,9 @@
     - `.selected_objects`
     - `.mode`
 
-  `.frame_current`
+  - 帧
+    - `.frame_current`
+    - `.frame_start`
 ]
 
 #pagebreak()
