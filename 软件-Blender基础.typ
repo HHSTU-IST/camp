@@ -107,10 +107,12 @@
   #colbreak()
   - `bpy.context`：上下文
     - `.object`
-    - `.scene`：`.frame_current`
+    - `.scene`
     - `.collection`
     - `.selected_objects`
     - `.mode`
+
+  `.frame_current`
 ]
 
 #pagebreak()
@@ -120,30 +122,27 @@
 #columns()[
   - `bpy.ops`：操作层（与菜单项一一对应）
     - `.object`
-      - `.select_all()`
+
+  `.select_all()`
   #colbreak()
 
 ]
 
+== 数据对象
 
-#pagebreak()
-
-=== 数据对象
+`bpy.data` 的每个集合都是一张「按名字索引的表」，增删查改全在数据层完成，不经过界面
 
 #[
-  #set text(size: 18pt)
+  // #set text(size: 18pt)
 
-  `bpy.data` 的每个集合都是一张「按名字索引的表」，增删查改全在数据层完成，不经过界面：
-
-  - 增：`new()` 只生成数据块，还要 `collection.objects.link()` 才进入场景
-  - 删：`objects.remove(ob, do_unlink=True)`，后台模式下比 `select_all` + `delete` 可靠
-  - 查：`bpy.data.objects["Cube"]`；要容错用 `.get("Cube")`，缺了返回 `None`
-  - 改：重名自动加 `.001` 后缀，名字只是标签，不是唯一键
-  - 存亡：`users` 归零的数据块下次存盘即被清掉，`use_fake_user = True` 能保命
+  - 生成：`.data.meshes.new()`
+  - 加入：`.context.collection.objects.link()`
+  - 删除：`.data.objects.remove(ob, do_unlink=True)`
+  - 查询：`.data.objects.get("Cube")`
 ]
 
-#columns()[
-  #set text(size: 16pt)
+#columns(gutter: -2em)[
+  #set text(size: 17pt)
 
   ```python
   mesh = bpy.data.meshes.new("M")
@@ -158,6 +157,8 @@
   print("O" in bpy.data.objects)      # False
   ```
 ]
+
+= bpy 运行
 
 == 类型系统与属性
 
@@ -193,35 +194,11 @@
   - `bpy.path`：路径处理
     - `abspath`：绝对路径
   - `bpy.app`：应用级数据与钩子
-    - 版本与路径：`.version`、`.binary_path`
-    - 事件回调：`.handlers`
+    - 版本：`.version`
+    - 回调：`.handlers`
     - 定时器：`.timers`
   - `bpy.msgbus`：数据变更订阅
     - 场景：某属性一变就响应
-]
-
-= bpy 运行
-
-== 脚本运行
-
-#[
-  #set text(size: 17pt)
-
-  - 界面内运行
-
-  切到 `Scripting` 工作区写脚本，`Run Script`（#kbd("Alt+P")）即可执行。
-
-  - 命令行无界面运行
-
-  `blender --background --python script.py`
-
-  - `--background`：不打开窗口，适合批量渲染
-  - `--factory-startup`：跳过用户插件与偏好，保证结果可复现
-  - 参数传递：`--` 之后的参数由脚本从 `sys.argv` 读取
-
-  - 后台模式的限制
-
-  没有 UI 就没有「当前区域」，依赖面板 / 视图的 `bpy.ops` 会失败。
 ]
 
 == 事件回调
@@ -236,6 +213,25 @@
   #colbreak()
 
 ]
+
+== 脚本运行
+
+#[
+  #set text(size: 18pt)
+
+  - 界面内运行
+
+  切到 `Scripting` 工作区写脚本，`Run Script`（#kbd("Alt+P")）即可执行。
+
+  - 命令行无界面运行
+
+  `blender --background --python script.py`
+
+  - `--background`：不打开窗口，适合批量渲染
+  - `--factory-startup`：跳过用户插件与偏好，保证结果可复现
+]
+
+= 案例
 
 == 基本图形
 
@@ -254,7 +250,7 @@
   #colbreak()
 
   #[
-    #set text(size: 11pt)
+    #set text(size: 13pt)
     #let data = csv("data/blender-primitive.csv")
     #figure(
       tableq(data, 2),
@@ -392,13 +388,13 @@
 
 #columns()[
   #[
-    #set text(size: 10pt)
+    #set text(size: 11pt)
     #code(read("blender/bpy_spiral.py"))
   ]
 
   #colbreak()
   #figure(
-    image("images/blender/blender-spiral.png", height: 85%),
+    image("images/blender/blender-spiral.png", height: 95%),
     caption: none,
   )
 ]
