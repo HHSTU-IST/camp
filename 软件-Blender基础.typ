@@ -91,24 +91,47 @@
 
 == 核心三件套
 
-#block(height: 15em, [
-  #set text(size: 19pt)
+=== 数据层与上下文层
 
-  - `bpy.data`：`.blend` 文件里全部数据块
-    - 常见成员：`objects`、`meshes`、`materials`、`scenes`、`collections`
-    - 造对象：`bpy.data.objects.new("Cube", mesh)`
-  - `bpy.ops`：操作：与菜单项一一对应
-    - 调用：`bpy.ops.object.select_all(action: "DESELECT")`
-    - 返回：`{'FINISHED'}` 之类的动作集合
-  - `bpy.context`：当前状态快照，只读
-    - 常用：`context.scene`、`context.object`、`context.selected_objects`
-    - 还有：`context.mode`、`context.collection`
-])
+#columns()[
+  // #set text(size: 18pt)
+  - `bpy.data`：数据层
+    - `.objects`
+    - `.scenes`
+    - `.collections`
+    - `.materials`
+    - `.meshes`
+    - `.blend`
 
-== 数据块与集合
+
+  #colbreak()
+  - `bpy.context`：上下文
+    - `.object`
+    - `.scene`：`.frame_current`
+    - `.collection`
+    - `.selected_objects`
+    - `.mode`
+]
+
+#pagebreak()
+
+=== 操作层
+
+#columns()[
+  - `bpy.ops`：操作层（与菜单项一一对应）
+    - `.object`
+      - `.select_all()`
+  #colbreak()
+
+]
+
+
+#pagebreak()
+
+=== 数据对象
 
 #[
-  #set text(size: 16pt)
+  #set text(size: 18pt)
 
   `bpy.data` 的每个集合都是一张「按名字索引的表」，增删查改全在数据层完成，不经过界面：
 
@@ -118,63 +141,64 @@
   - 改：重名自动加 `.001` 后缀，名字只是标签，不是唯一键
   - 存亡：`users` 归零的数据块下次存盘即被清掉，`use_fake_user = True` 能保命
 ]
+
 #columns()[
-  #set text(size: 12pt)
+  #set text(size: 16pt)
 
   ```python
-  mesh = bpy.data.meshes.new("M")            # 数据块：几何
-  ob = bpy.data.objects.new("O", mesh)       # 数据块：对象
-  bpy.context.collection.objects.link(ob)    # 进场
+  mesh = bpy.data.meshes.new("M")
+  ob = bpy.data.objects.new("O", mesh)
+  bpy.context.collection.objects.link(ob)
   ```
+
   #colbreak()
   ```python
-  print("O" in bpy.data.objects)             # True
+  print("O" in bpy.data.objects)      # True
   bpy.data.objects.remove(ob, do_unlink=True)
-  print("O" in bpy.data.objects)             # False
+  print("O" in bpy.data.objects)      # False
   ```
 ]
 
 == 类型系统与属性
 
-#block(height: 14em, [
-  #set text(size: 16pt)
+#columns()[
+  #set text(size: 17pt)
   #set par(justify: false)
 
-  - `bpy.types`：全部类型定义
+  - `bpy.utils`：工具
+    - 注册：`.register_class`
+    - 注销：`.unregister_class`
+    - 自定义图标：`.previews`
+    - 脚本与资源目录查询
+  - `bpy.types`：类型定义
     - 数据类：`Object`、`Mesh`、`Material`、`Scene`、`Node`
-    - 可继承的注册基类：`Operator`、`Panel`、`Menu`、`PropertyGroup`、`NodeTree`、`AddonPreferences`
+    - 注册基类：`Operator`、`Panel`、`Menu`、`PropertyGroup`、`NodeTree`、`AddonPreferences`
+  #colbreak()
   - `bpy.props`：声明式属性
     - 基础类型：`BoolProperty`、`IntProperty`、`FloatProperty`、`StringProperty`
     - 其他类型：`EnumProperty`、`FloatVectorProperty`、`PointerProperty`、`CollectionProperty`
-    - 声明规则：只在类体里声明，不用 `__init__`
-])
+]
 
 #[
-  #set text(size: 15pt)
+  #set text(size: 14pt)
   #note[
     两者配合使用：`bpy.types` 提供基类，`bpy.props` 提供属性，再由 `bpy.utils.register_class` 注册生效。
   ]
 ]
 
-== 运行时与工具
+== 其他
 
-#block(height: 16em, [
-  #set text(size: 16pt)
-  #set par(justify: false)
-
-  - `bpy.utils`：注册类与资源
-    - 注册 / 注销：`register_class`、`unregister_class`
-    - 自定义图标：`bpy.utils.previews`
-    - 脚本与资源目录查询
+#[
+  #set text(size: 19pt)
   - `bpy.path`：路径处理
-    - `abspath`：解析 `//` 这类「相对当前 `.blend` 文件」的路径
+    - `abspath`：绝对路径
   - `bpy.app`：应用级数据与钩子
-    - 版本与路径：`bpy.app.version`、`bpy.app.binary_path`
-    - 事件回调：`bpy.app.handlers`
-    - 定时器：`bpy.app.timers`
+    - 版本与路径：`.version`、`.binary_path`
+    - 事件回调：`.handlers`
+    - 定时器：`.timers`
   - `bpy.msgbus`：数据变更订阅
     - 场景：某属性一变就响应
-])
+]
 
 = bpy 运行
 
@@ -309,28 +333,28 @@
 == 渲染 & 输出
 
 #[
-  #set text(size: 15pt)
+  #set text(size: 16pt)
 
   渲染参数全在 `scene.render` 上，输出通道在 `view_layer` 上；渲染与保存一行搞定。
 
   ```python
   scene = bpy.context.scene
-  scene.render.engine = "CYCLES"                  # 或 "BLENDER_EEVEE_NEXT"
+  scene.render.engine = "CYCLES"
   scene.render.resolution_x, scene.render.resolution_y = 800, 500
-  scene.render.filepath = "//render/rgb.png"      # // = 当前 .blend 所在目录
+  scene.render.filepath = "//render/rgb.png"
   scene.render.image_settings.file_format = "PNG"
-  bpy.ops.render.render(write_still=True)         # 渲染一次并落盘
+  bpy.ops.render.render(write_still=True)
   ```
 ]
 
 #[
-  #set text(size: 15pt)
+  #set text(size: 16pt)
 
   ```python
   view_layer = bpy.context.view_layer
-  view_layer.use_pass_z = True                    # Z 通道：深度图
-  view_layer.use_pass_object_index = True         # 物体索引：分割标签
-  obj.pass_index = 1                              # 每个物体一个编号
+  view_layer.use_pass_z = True
+  view_layer.use_pass_object_index = True
+  obj.pass_index = 1
   ```
 
   #note[
@@ -341,7 +365,7 @@
 == 动画与关键帧
 
 #[
-  #set text(size: 16pt)
+  #set text(size: 18pt)
 
   - 打点：`ob.keyframe_insert("location", frame=n)`，Blender 自动建 `Action` 与 F-Curve
   - 求值：`scene.frame_set(n)` 跳到某帧，属性就变成该帧的插值结果
@@ -351,17 +375,16 @@
 ]
 
 #[
-  #set text(size: 12pt)
+  #set text(size: 16pt)
 
   ```python
   ob.location = (0, 0, 0)
-  ob.keyframe_insert("location", frame=1)      # 起手
-
+  ob.keyframe_insert("location", frame=1)
   ob.location = (6, 0, 0)
-  ob.keyframe_insert("location", frame=24)     # 只记两端，中间自动补
+  ob.keyframe_insert("location", frame=24)
 
   bpy.context.scene.frame_end = 24
-  bpy.ops.render.render(animation=True)        # 24 帧 → 一段位移
+  bpy.ops.render.render(animation=True)
   ```
 ]
 
@@ -378,27 +401,4 @@
     image("images/blender/blender-spiral.png", height: 85%),
     caption: none,
   )
-]
-
-== 网格：顶点表 + 面索引
-
-#columns()[
-  #[
-    #set text(size: 8pt)
-    #code(read("blender/blender_mesh.py"))
-  ]
-  #[
-    #set text(size: 13pt)
-
-    - 网格只有两张表：`verts` 存坐标，`faces` 存顶点下标
-    - `a = i * N + j` 把二维下标压成一维，`(a, a+1, a+N+1, a+N)` 正好围出一格
-    - `from_pydata(verts, [], faces)` 直接吃这两张表；改下标表就是改拓扑
-    - 第一个形态键必须是基准（`flat`），第二个 `wave` 才谈得上插值
-    - `value` 从 0 到 1：第 1 帧还是平板，第 36 帧起浪
-
-    #figure(
-      image("images/blender/blender-mesh.png", width: 80%),
-      caption: none,
-    )
-  ]
 ]
