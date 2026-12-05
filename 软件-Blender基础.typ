@@ -91,7 +91,7 @@
 
 == 核心三件套
 
-=== 数据层与上下文层
+=== 数据与上下文
 
 #columns()[
   #set text(size: 18pt)
@@ -122,15 +122,50 @@
 
 #pagebreak()
 
-=== 操作层
+=== 操作
 
 #columns()[
   - `bpy.ops`：操作层（与菜单项一一对应）
     - `.object`
+    - `.mesh`
 
-  `.select_all()`
+  - 选择
+    - `.select_all()`
   #colbreak()
 
+]
+
+== 基本图形
+
+`bpy.ops.mesh.primitive_*_add` 一次调用即可生成参数化基本体，尺寸参数都有默认值；`location`、`rotation` 可在添加时直接给定。
+
+#columns()[
+
+  // #set text(size: 16pt)
+  #align(center + horizon)[
+    #figure(
+      image("images/blender/blender-primitives.png", width: 100%),
+      caption: none,
+    )
+  ]
+
+  #colbreak()
+
+  #[
+    #set text(size: 14pt)
+    #let data = csv("data/blender-primitive.csv")
+    #figure(
+      tableq(data, 2),
+      caption: none,
+    )
+  ]
+]
+
+#[
+  #set text(size: 14pt)
+  #note[
+    猴头 Suzanne 是固定网格，只有 `size` 一个参数，常用来快速试渲染。
+  ]
 ]
 
 == 数据对象
@@ -237,36 +272,6 @@
 ]
 
 = 案例
-
-== 基本图形
-
-#columns()[
-  #[
-    #set text(size: 16pt)
-    `bpy.ops.mesh.primitive_*_add` 一次调用即可生成参数化基本体，尺寸参数都有默认值；`location`、`rotation` 可在添加时直接给定。
-
-    #align(center + horizon)[
-      #figure(
-        image("images/blender/blender-primitives.png", width: 100%),
-        caption: none,
-      )
-    ]
-  ]
-  #colbreak()
-
-  #[
-    #set text(size: 13pt)
-    #let data = csv("data/blender-primitive.csv")
-    #figure(
-      tableq(data, 2),
-      caption: none,
-    )
-
-    #note[
-      猴头 Suzanne 是固定网格，只有 `size` 一个参数，常用来快速试渲染。
-    ]
-  ]
-]
 
 == 物体 & 摄像机
 
