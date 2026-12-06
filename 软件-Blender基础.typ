@@ -91,7 +91,7 @@
 
 == 核心三件套
 
-=== 数据与上下文
+=== 数据与
 
 #columns()[
   #set text(size: 18pt)
@@ -103,19 +103,30 @@
     - `.meshes`
     - `.blend`
 
-  - 对象
-    - `.location.x`
-    - `.rotation_euler[0]`
-
   #colbreak()
+  - 对象
+    - `.data`：`.body`
+    - `.location`：`.x`
+    - `.rotation_euler[0]`
+  - 方法
+    - `new()`
+    - `remove()`
+    - `get()`
+]
+
+#pagebreak()
+
+=== 上下文
+
+#columns()[
   - `bpy.context`：上下文
     - `.object`
     - `.scene`
     - `.collection`
     - `.selected_objects`
     - `.mode`
-
-  - 帧
+  #colbreak()
+  - `.scene`
     - `.frame_current`
     - `.frame_start`
 ]
@@ -129,9 +140,9 @@
     - `.object`
     - `.mesh`
 
+  #colbreak()
   - 选择
     - `.select_all()`
-  #colbreak()
 
 ]
 
