@@ -91,7 +91,7 @@
 
 == 核心三件套
 
-=== 数据与
+=== 数据层
 
 #columns()[
   #set text(size: 18pt)
@@ -114,9 +114,13 @@
     - `get()`
 ]
 
+```python
+bpy.data.objects["Text"].data.body = str()
+```
+
 #pagebreak()
 
-=== 上下文
+=== 上下文层
 
 #columns()[
   - `bpy.context`：上下文
@@ -133,7 +137,7 @@
 
 #pagebreak()
 
-=== 操作
+=== 操作层
 
 #columns()[
   - `bpy.ops`：操作层（与菜单项一一对应）
