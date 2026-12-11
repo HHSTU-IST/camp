@@ -147,8 +147,12 @@ bpy.data.objects["Text"].data.body = str()
   #colbreak()
   - 选择
     - `.select_all()`
-
 ]
+
+```python
+bpy.ops.object.select_all(action='DESELECT')
+bpy.ops.mesh.primitive_cube_add()
+```
 
 == 基本图形
 
