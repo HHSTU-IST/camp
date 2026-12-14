@@ -127,26 +127,43 @@ bpy.data.objects["Text"].data.body = str()
     - `.object`
     - `.scene`
     - `.collection`
+    - `.active_object`
     - `.selected_objects`
+    - `.view_layer`
     - `.mode`
   #colbreak()
   - `.scene`
     - `.frame_current`
     - `.frame_start`
+    - `.frame_end`
+    - `.cursor`
+    - `.modifiers`
 ]
+
+```python
+bpy.context.scene.cursor.location.x = 10
+bpy.context.selected_objects[0].name = "Cube"
+bpy.context.selected_objects[0].data.name = "Cube_Data"
+```
 
 #pagebreak()
 
-=== 操作层
+=== 操作层（与菜单项一一对应）
 
 #columns()[
-  - `bpy.ops`：操作层（与菜单项一一对应）
+  - `bpy.ops`：操作层
     - `.object`
     - `.mesh`
-
+  - `.mesh`
+    - `.primitive_*_add()`
+    - `.subdivide()`
   #colbreak()
-  - 选择
+  - `.object`
     - `.select_all()`
+    - `.modifier_add()`
+    - `.shade_smooth()`
+    - `.mode_set()`
+    - `.light_add()`
 ]
 
 ```python
