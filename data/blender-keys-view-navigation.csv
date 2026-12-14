@@ -1,8 +1,8 @@
 触发键,功能键,作用
-MMB drag,,旋转视图
+Drag,,旋转视图
 Wheel,,缩放视图
-MMB,Ctrl,缩放视图
-MMB,Shift,平移视图
+Hold,Ctrl,缩放视图
+Hold,Shift,平移视图
 +/-,,放大 / 缩小
 `,Shift,飞行模式 Fly
 4/6,,向左 / 向右环绕

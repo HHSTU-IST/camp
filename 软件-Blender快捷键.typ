@@ -4,13 +4,7 @@
   info: info-skill,
 )
 
-== 教学目标 <touying:hidden>
-
-#[
-  通过本次章节的学习，建立一张按「模式 / 编辑器」分区的 Blender 键位地图：先记住建模最常用的十几个键，再按物体模式、编辑模式、雕刻、UV、节点、动画、序列器等场景逐块补齐；每一条都是「键 → 动作」的直接对应；表格分「触发键 / 功能键 / 作用」三列，修饰键单独成列，`|` 表示同一作用的几个可替换键；读表时先认分组标题，再按分组找键，不必从头背到尾。
-]
-
-== 读表须知
+== 读表须知<touying:hidden>
 
 #[
   #set text(size: 16pt)
@@ -24,18 +18,6 @@
   - 同一颗键含义不同：例如 #kbd("H") 在物体模式是隐藏选中，在节点编辑器是折叠节点，在大纲视图是隐藏条目。
 
   - 数据来源：#link("https://blenderzen.com/shortcuts/")[blenderzen.com/shortcuts]，按分组重排并补入《Blender 基础》一讲的中文描述。
-]
-
-= 常用速查
-
-== 最高频的 25 个
-
-#columns()[
-  #key3(csv("data/blender-keys-common-1.csv"))
-
-  #colbreak()
-
-  #key3(csv("data/blender-keys-common-2.csv"))
 ]
 
 = 视图与导航
@@ -63,18 +45,13 @@
   === 3D 光标 3D Cursor
   #key3(csv("data/blender-keys-view-3d-cursor.csv"))
 
+  === 摄像机 Camera
+  #key3(csv("data/blender-keys-view-camera.csv"))
+
   #colbreak()
 
   === 视图 Views
   #key3(csv("data/blender-keys-view-views.csv"))
-]
-
-#pagebreak()
-
-#columns()[
-  #set text(size: 16pt)
-  === 摄像机 Camera
-  #key3(csv("data/blender-keys-view-camera.csv"))
 ]
 
 = 建模
@@ -159,6 +136,7 @@
   === 笔刷设置 Brush settings
   #key3(csv("data/blender-keys-sculpt-brush-settings.csv"))
 
+  #colbreak()
   === 遮罩 Mask
   #key3(csv("data/blender-keys-sculpt-mask.csv"))
 ]
@@ -185,8 +163,6 @@
   #set text(size: 16pt)
   === 选择 Select
   #key3(csv("data/blender-keys-uv-select.csv"))
-
-  #colbreak()
 
   === 展开与编辑 Unwrap & edit
   #key3(csv("data/blender-keys-uv-unwrap-edit.csv"))

@@ -6,7 +6,6 @@ S,Alt,收缩 / 展平
 S,Ctrl+Shift+Alt,切变
 W,Shift,弯曲
 M,Ctrl,镜像
-V,,撕裂
-V,Alt,撕裂并填充
+V,/Alt,撕裂/撕裂并填充
 Y,,拆分
 P,,分离
