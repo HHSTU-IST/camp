@@ -189,7 +189,7 @@ bpy.ops.mesh.primitive_cube_add()
 
   #[
     #set text(size: 14pt)
-    #let data = csv("data/blender-primitive.csv")
+    #let data = csv("data/blender/blender-primitive.csv")
     #figure(
       tableq(data, 2),
       caption: none,
