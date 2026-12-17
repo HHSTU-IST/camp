@@ -7,7 +7,6 @@
   info: info-skill,
   bgimg: bghexagon,
 )
-#codly(number-format: none)
 
 = 编程设计
 
