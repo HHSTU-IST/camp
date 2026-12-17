@@ -2,7 +2,7 @@
 #show: touying-quick.with(
   title: "Programming Thinking",
   subtitle: "Write it once, reuse it everywhere",
-  info: info-skill,
+  info: info-intel,
   bgimg: bghexagon,
 )
 
@@ -46,44 +46,16 @@
 == Today's Roadmap: Four Modules
 
 #align(center + horizon)[
-  #grid(
-    columns: (1fr,) * 4,
-    block(fill: rgb("#EAF2FF"), stroke: rgb("#BFD7FF"), inset: 10pt, radius: 18pt, width: 90%)[
-      #align(center)[
-        *🛠 Module 1*\
-        #set text(size: 18pt)
-        WinGet / Scoop \
-        System software \
-        installed in one command
-      ]
-    ],
-    block(fill: rgb("#EAFBEA"), stroke: rgb("#A8E6A8"), inset: 10pt, radius: 18pt, width: 90%)[
-      #align(center)[
-        *🌳 Module 2*\
-        #set text(size: 18pt)
-        Git \
-        Every change \
-        leaves a trace
-      ]
-    ],
-    block(fill: rgb("#FFF6E0"), stroke: rgb("#FFE08A"), inset: 10pt, radius: 18pt, width: 90%)[
-      #align(center)[
-        *📝 Module 3*\
-        #set text(size: 18pt)
-        Markdown \
-        Program docs
-        are text themselves
-      ]
-    ],
-    block(fill: rgb("#F3EAFF"), stroke: rgb("#D6BBFF"), inset: 10pt, radius: 18pt, width: 90%)[
-      #align(center)[
-        *📐 Module 4*\
-        #set text(size: 18pt)
-        Typst \
-        Notes and slides \
-        can be code too
-      ]
-    ],
+  #modgrid(
+    (
+      (title: [🛠 Module 1], topic: [WinGet / Scoop], note: [System software \ installed in one command]),
+      (title: [🌳 Module 2], topic: [Git], note: [Every change \ leaves a trace]),
+      (title: [📝 Module 3], topic: [Markdown], note: [Program docs are text themselves]),
+      (title: [📐 Module 4], topic: [Typst], note: [Notes and slides \ can be code too]),
+    ),
+    inset: 10pt,
+    radius: 18pt,
+    size: 18pt,
   )
   \
 
@@ -290,7 +262,7 @@
 == WinGet and Scoop: Two Designs
 
 #align(center + horizon)[
-  #set text(size: 22pt)
+  #set text(size: 18pt)
   #let data = csv("data/scoop-winget-en.csv")
   #figure(
     tableq(data, 3),
@@ -333,7 +305,13 @@
 
   Have you never seen a folder like this?
   \
-  `report.docx` · `report_v2.docx` · `report_final_last_ever.docx`
+  \
+  ```text
+  - report.docx
+  - report_v2.docx
+  - ...
+  - report_final_last_ever.docx
+  ```
   \
   Which one is *really* the final version?
 ]
@@ -341,12 +319,13 @@
 == Why Git
 
 #figure(
-  image("vscode/images/git.png", height: 70%),
+  image("vscode/images/git.png", height: 90%),
   caption: none,
 )
 
-#columns()[
-  #set text(size: 18pt)
+#pagebreak()
+#[
+  #set text(size: 24pt)
 
   - *Version control*: go back to any point in history at any time
   - *Traceability*: every line has an author and a reason
@@ -358,7 +337,7 @@
 == Four Areas, Three Groups of Commands
 
 #align(center + horizon)[
-  #set text(size: 22pt)
+  #set text(size: 20pt)
   #tableq(
     (
       ([Direction], [Command], [Meaning]),
@@ -377,7 +356,7 @@
 == One-Time Configuration
 
 #columns()[
-  #set text(size: 18pt)
+  #set text(size: 20pt)
 
   ```toml
   [user]
@@ -587,7 +566,7 @@ code --install-extension yzhang.markdown-all-in-one rvben.rumdl codesmith.markdo
 == Tables, Formulas, Code
 
 #columns(2, gutter: 1em)[
-  #set text(size: 18pt)
+  #set text(size: 17pt)
 
   *Markdown*: what you write is the content itself
 
@@ -683,18 +662,17 @@ code --install-extension yzhang.markdown-all-in-one rvben.rumdl codesmith.markdo
 \
 #columns()[
   - Concise syntax: about as easy to pick up as Markdown
-    - Fast compilation: written in Rust
-    - Simple setup: develop locally in VSCode
-    - A modern language: variables, functions, package management, and error checking
+  - Fast compilation: written in Rust
+  - Simple setup: develop locally in VSCode
+  - A modern language: variables, functions, package management, and error checking
 
-    - #link("https://typst.app/universe/search/?kind=packages")[Typst community]
-
-    #colbreak()
-    #figure(
-      image("vscode/images/typst.png", width: 90%),
-      caption: none,
-    )
+  - #link("https://typst.app/universe/search/?kind=packages")[Typst community]
 ]
+
+#figure(
+  image("vscode/images/typst.png", width: 90%),
+  caption: none,
+)
 
 == Install and Editor Configuration
 
@@ -759,8 +737,6 @@ code --install-extension yzhang.markdown-all-in-one rvben.rumdl codesmith.markdo
   = Choosing Software
   == Selection Criteria
   ```
-
-
   *Slides*: use `touying-quick`, one heading per page
 
   ```typ
@@ -780,11 +756,12 @@ code --install-extension yzhang.markdown-all-in-one rvben.rumdl codesmith.markdo
   - Code samples become real files and are pulled back in with `read()`, not copied into the document
   - Check existing packages before writing a custom function, so every page does not get its own layout
 
-  #[
-    #set text(size: 14pt)
-    #tip[
-      In short: one set of data, one template — however many files you produce, none of them needs re-laying-out.
-    ]
+]
+
+#[
+  #set text(size: 18pt)
+  #tip[
+    In short: one set of data, one template — however many files you produce, none of them needs re-laying-out.
   ]
 ]
 
@@ -795,12 +772,12 @@ code --install-extension yzhang.markdown-all-in-one rvben.rumdl codesmith.markdo
 
   *Produce the output*
   ```bash
-  typst compile tech-thinking.typ out.pdf
+  typst compile en-tech-thinking.typ out.pdf
   ```
 
   *Write and watch*
   ```bash
-  typst watch tech-thinking.typ
+  typst watch en-tech-thinking.typ
   ```
 
   *Export an image sequence*
@@ -835,7 +812,7 @@ code --install-extension yzhang.markdown-all-in-one rvben.rumdl codesmith.markdo
   \
 
   ```bash
-  typst compile tech-thinking.typ tech-thinking.pdf
+  typst compile en-tech-thinking.typ en-tech-thinking.pdf
   ```
 
   \
@@ -846,8 +823,8 @@ code --install-extension yzhang.markdown-all-in-one rvben.rumdl codesmith.markdo
 
 == Self-Check
 
-#columns(2, gutter: 1.5em)[
-  #set text(size: 18pt)
+#columns()[
+  #set text(size: 16pt)
 
   *System software*
 
