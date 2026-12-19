@@ -21,13 +21,13 @@ scoop install msys2-cn
 
 进入 MSYS2 的 UCRT64 终端，执行如下命令，使用国内源
 
-```bash
+```shell
 sed -i "s#https\?://mirror.msys2.org/#https://mirrors.ustc.edu.cn/msys2/#g" /etc/pacman.d/mirrorlist*
 ```
 
 然后安装 UCRT (Universal C Runtime) 工具链
 
-```bash
+```shell
 pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain
 ```
 
@@ -50,20 +50,28 @@ gdb --version
 
 - CMake
 
-```bash
+```shell
 pacman -S mingw-w64-ucrt-x86_64-cmake
 ```
 
 - OpenCV
 
-```bash
+```shell
 pacman -S mingw-w64-ucrt-x86_64-opencv
 ```
 
 - Qt6
 
-```bash
+```shell
 pacman -S mingw-w64-ucrt-x86_64-qt6-base mingw-w64-ucrt-x86_64-qt6-declarative
+```
+
+### 更新 msys2
+
+```shell
+rm -r /etc/pacman.d/gnupg/
+pacman-key --init
+pacman-key --populate msys2
 ```
 
 ## 2. VSCode 扩展
